@@ -1,0 +1,4517 @@
+<!doctype html>
+<html lang="ru">
+	<head>
+		<head>
+			<meta charset="UTF-8" />
+			<link rel="icon" type="image/png" href="favicon.jpg" />
+			<link
+				rel="stylesheet"
+				href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+			/>
+			<link
+				href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap"
+				rel="stylesheet"
+			/>
+		</head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>PlayDock - Цифровые игры</title>
+		<link rel="icon" type="image/png" href="favicon.png" />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap"
+			rel="stylesheet"
+		/>
+		<link rel="stylesheet" href="style.css" />
+	</head>
+
+	<body>
+		<header class="navbar">
+			<div class="logo">@PlayDock_kz</div>
+
+			<button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+				<i class="fas fa-bars"></i>
+			</button>
+
+			<nav class="menu" id="nav-menu">
+				<a href="#home" onclick="toggleMobileMenu()">ГЛАВНАЯ</a>
+				<a
+					href="#platforms"
+					onclick="
+						resetToPlatforms(event)
+						toggleMobileMenu()
+					"
+					>ВЫБОР ПРИСТАВКИ</a
+				>
+				<a href="#trade-in" onclick="toggleMobileMenu()">TRADE IN</a>
+				<a href="#reviews" onclick="toggleMobileMenu()">ОТЗЫВЫ</a>
+				<a href="#about" onclick="toggleMobileMenu()">О НАС</a>
+			</nav>
+
+			<div class="nav-right">
+				<div class="cart-icon-container" onclick="toggleCart()">
+					<svg
+						class="cart-svg"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+					>
+						<circle cx="9" cy="21" r="1"></circle>
+						<circle cx="20" cy="21" r="1"></circle>
+						<path
+							d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"
+						></path>
+					</svg>
+					<span id="cart-count" class="cart-badge" style="display: none"
+						>0</span
+					>
+				</div>
+
+				<button class="consult-btn" onclick="sendConsultation()">
+					КОНСУЛЬТАЦИЯ
+				</button>
+			</div>
+		</header>
+
+		<main>
+			<section id="home">
+				<h1 class="main-title">
+					Цифровые игры на <br /><span class="glow-text">PlayStation 4/5</span>
+				</h1>
+				<p class="slogan">"Не просто магазин игр, а культурный бренд"</p>
+				<div class="info-box">
+					Оформляй игры сам, через наш новый сайт! Быстро, легко и удобно —
+					хватит ждать, последние новинки уже на акциях!
+				</div>
+				<button class="main-cta" onclick="location.href = '#platforms'">
+					СМОТРЕТЬ КАТАЛОГ
+				</button>
+			</section>
+
+			<section id="platforms">
+				<h2 class="section-title">
+					КАКАЯ У ВАС <span class="glow-text">ПРИСТАВКА?</span>
+				</h2>
+				<div class="cards-container">
+					<div class="card ps4-card reveal" onclick="showSubMenu('PS4')">
+						<img
+							src="https://upload.wikimedia.org/wikipedia/commons/4/4e/Playstation_logo_colour.svg"
+							alt="PS4"
+							class="card-logo"
+						/>
+						<h3 class="card-title">PLAYSTATION 4</h3>
+					</div>
+					<div class="card ps5-card reveal" onclick="showSubMenu('PS5')">
+						<img
+							src="https://upload.wikimedia.org/wikipedia/commons/0/00/PlayStation_logo.svg"
+							alt="PS5"
+							class="card-logo"
+						/>
+						<h3 class="card-title">PLAYSTATION 5</h3>
+					</div>
+				</div>
+			</section>
+
+			<section id="sub-menu" style="display: none">
+				<div class="inner-container">
+					<div class="back-btn" onclick="hideSubMenu()">
+						<svg
+							width="18"
+							height="18"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2.5"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						>
+							<line x1="19" y1="12" x2="5" y2="12"></line>
+							<polyline points="12 19 5 12 12 5"></polyline>
+						</svg>
+						Назад к выбору приставки
+					</div>
+
+					<h2 class="section-title">
+						ЧТО ВАС <span class="glow-text">ИНТЕРЕСУЕТ?</span>
+					</h2>
+
+					<div class="cards-container">
+						<div class="card ps4-card reveal" onclick="showGamesCatalog()">
+							<span class="card-emoji">🎮</span>
+							<h3 class="card-title">КАТАЛОГ ИГР</h3>
+						</div>
+
+						<div
+							class="card ps4-card reveal subs-card"
+							onclick="showSubscriptions()"
+						>
+							<span class="card-emoji">📋</span>
+							<h3 class="card-title">КАТАЛОГ ПОДПИСОК</h3>
+						</div>
+
+						<div
+							class="card ps4-card reveal combo-card"
+							onclick="showComboCatalog()"
+						>
+							<span class="card-emoji">🔥</span>
+							<h3 class="card-title">КОМБО</h3>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section id="combo-catalog" style="display: none">
+				<div class="inner-container">
+					<div class="back-btn" onclick="hideComboCatalog()">
+						<svg
+							width="18"
+							height="18"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2.5"
+						>
+							<line x1="19" y1="12" x2="5" y2="12"></line>
+							<polyline points="12 19 5 12 12 5"></polyline>
+						</svg>
+						Назад к выбору категории
+					</div>
+
+					<h2 class="section-title">
+						ВЫГОДНЫЕ <span class="glow-text">КОМБО</span>
+					</h2>
+
+					<div class="games-catalog-grid">
+						<div
+							class="game-card combo-card"
+							data-category="комбо"
+							data-platform="both"
+						>
+							<div class="game-image-container">
+								<img src="combo.jpg" class="game-image" alt="Combo TOP4" />
+								<div class="image-overlay"></div>
+								<div class="action-badge">ХИТ ПРОДАЖ</div>
+							</div>
+
+							<div class="game-info">
+								<h3 class="game-title">КОМБО: TOP4</h3>
+								<ul class="combo-games-list">
+									<li>FC26</li>
+									<li>UFC 5</li>
+									<li>Mortal Kombat 1</li>
+									<li>GTA 5</li>
+								</ul>
+
+								<div class="price-list-selector">
+									<label class="price-option">
+										<input
+											type="radio"
+											name="combo1-v"
+											value="Без интернета"
+											data-price="15000"
+											checked
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Без интернета</span>
+											</div>
+											<span class="price-value">15 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option">
+										<input
+											type="radio"
+											name="combo1-v"
+											value="С интернетом"
+											data-price="25000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">С интернетом</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">25 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps4">
+										<input
+											type="radio"
+											name="combo1-v"
+											value="Универсал PS4"
+											data-price="35000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS4</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">35 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps5">
+										<input
+											type="radio"
+											name="combo1-v"
+											value="Универсал PS5"
+											data-price="45000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS5</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">45 000 ₸</span>
+										</div>
+									</label>
+								</div>
+								<button
+									class="add-to-cart-btn"
+									onclick="addToCartSmart(this, 'КОМБО: TOP4', 'combo1.jpg')"
+								>
+									В КОРЗИНУ
+								</button>
+							</div>
+						</div>
+
+						<div
+							class="game-card combo-card"
+							data-category="комбо"
+							data-platform="both"
+						>
+							<div class="game-image-container">
+								<img src="combo2.jpg" class="game-image" alt="Combo Ultimate" />
+								<div class="image-overlay"></div>
+								<div class="action-badge">МАКСИМАЛЬНЫЙ</div>
+							</div>
+
+							<div class="game-info">
+								<h3 class="game-title">КОМБО: ULTIMATE</h3>
+								<ul class="combo-games-list">
+									<li>Spider-Man 2</li>
+									<li>God of War: Ragnarök</li>
+									<li>Elden Ring</li>
+									<li>Ghost of Tsushima</li>
+								</ul>
+
+								<div class="price-list-selector">
+									<label class="price-option">
+										<input
+											type="radio"
+											name="combo2-v"
+											value="Без интернета"
+											data-price="18000"
+											checked
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Без интернета</span>
+											</div>
+											<span class="price-value">18 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option">
+										<input
+											type="radio"
+											name="combo2-v"
+											value="С интернетом"
+											data-price="28000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">С интернетом</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">28 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps4">
+										<input
+											type="radio"
+											name="combo2-v"
+											value="Универсал PS4"
+											data-price="38000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS4</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">38 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps5">
+										<input
+											type="radio"
+											name="combo2-v"
+											value="Универсал PS5"
+											data-price="48000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS5</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">48 000 ₸</span>
+										</div>
+									</label>
+								</div>
+								<button
+									class="add-to-cart-btn"
+									onclick="
+										addToCartSmart(this, 'КОМБО: ULTIMATE', 'combo2.jpg')
+									"
+								>
+									В КОРЗИНУ
+								</button>
+							</div>
+						</div>
+
+						<div
+							class="game-card combo-card"
+							data-category="комбо"
+							data-platform="both"
+						>
+							<div class="game-image-container">
+								<img
+									src="combo3.jpg"
+									class="game-image"
+									alt="Combo Fight Race"
+								/>
+								<div class="image-overlay"></div>
+								<div class="action-badge">ДРАЙВ</div>
+							</div>
+
+							<div class="game-info">
+								<h3 class="game-title">КОМБО: FIGHT & RACE</h3>
+								<ul class="combo-games-list">
+									<li>Tekken 8</li>
+									<li>Need for Speed Unbound</li>
+									<li>Crew Motorfest</li>
+									<li>Mortal Kombat 11</li>
+								</ul>
+
+								<div class="price-list-selector">
+									<label class="price-option">
+										<input
+											type="radio"
+											name="combo3-v"
+											value="Без интернета"
+											data-price="12000"
+											checked
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Без интернета</span>
+											</div>
+											<span class="price-value">12 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option">
+										<input
+											type="radio"
+											name="combo3-v"
+											value="С интернетом"
+											data-price="22000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">С интернетом</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">22 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps4">
+										<input
+											type="radio"
+											name="combo3-v"
+											value="Универсал PS4"
+											data-price="32000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS4</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">32 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps5">
+										<input
+											type="radio"
+											name="combo3-v"
+											value="Универсал PS5"
+											data-price="42000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS5</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">42 000 ₸</span>
+										</div>
+									</label>
+								</div>
+								<button
+									class="add-to-cart-btn"
+									onclick="
+										addToCartSmart(this, 'КОМБО: FIGHT & RACE', 'combo3.jpg')
+									"
+								>
+									В КОРЗИНУ
+								</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+			<section id="subscriptions" style="display: none">
+				<div class="inner-container">
+					<div class="back-btn" onclick="hideSubscriptions()">
+						<svg
+							width="18"
+							height="18"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2.5"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						>
+							<line x1="19" y1="12" x2="5" y2="12"></line>
+							<polyline points="12 19 5 12 12 5"></polyline>
+						</svg>
+						Назад к выбору категории
+					</div>
+					<h2 class="section-title">
+						ПОДПИСКИ НА <span class="glow-text">PLAYSTATION</span>
+					</h2>
+
+					<div class="subs-grid">
+						<div class="sub-card">
+							<div class="sub-image essential-bg">
+								<div class="sub-label">ESSENTIAL</div>
+								<div class="sub-duration-badge">12 МЕСЯЦЕВ</div>
+							</div>
+							<div class="sub-info">
+								<h3 class="sub-main-title">PS Plus: Essential</h3>
+								<p class="sub-description">
+									Базовый набор: онлайн, облако и игры месяца
+								</p>
+
+								<div class="sub-benefits">
+									<div class="benefit-item">
+										<svg
+											viewBox="0 0 24 24"
+											fill="none"
+											stroke="currentColor"
+											stroke-width="2"
+										>
+											<polyline points="20 6 9 17 4 12"></polyline>
+										</svg>
+										<span>Доступ к онлайн-режимам и мультиплееру</span>
+									</div>
+									<div class="benefit-item">
+										<svg
+											viewBox="0 0 24 24"
+											fill="none"
+											stroke="currentColor"
+											stroke-width="2"
+										>
+											<polyline points="20 6 9 17 4 12"></polyline>
+										</svg>
+										<span>Ежемесячное пополнение библиотеки</span>
+									</div>
+									<div class="benefit-item">
+										<svg
+											viewBox="0 0 24 24"
+											fill="none"
+											stroke="currentColor"
+											stroke-width="2"
+										>
+											<polyline points="20 6 9 17 4 12"></polyline>
+										</svg>
+										<span>Быстрая активация и полная гарантия 365 дней</span>
+									</div>
+								</div>
+
+								<div class="price-selection-area">
+									<label class="price-row sub-price-ps4" style="display: none">
+										<input
+											type="radio"
+											name="sub-essential"
+											value="1 год"
+											data-price="15000"
+											checked
+										/>
+										<div class="custom-radio"></div>
+										<span class="platform-name">Версия для PS4</span>
+										<span class="price-val">15 000 ₸</span>
+									</label>
+									<label class="price-row sub-price-ps5" style="display: none">
+										<input
+											type="radio"
+											name="sub-essential"
+											value="1 год"
+											data-price="17000"
+										/>
+										<div class="custom-radio"></div>
+										<span class="platform-name">Версия для PS5</span>
+										<span class="price-val">17 000 ₸</span>
+									</label>
+								</div>
+
+								<button
+									class="cart-btn main-action"
+									onclick="
+										addToCartSmart(
+											this,
+											'PS Plus Essential',
+											'https://upload.wikimedia.org/wikipedia/commons/2/20/PlayStation_Plus_logo.svg',
+										)
+									"
+								>
+									В КОРЗИНУ
+								</button>
+							</div>
+						</div>
+
+						<div class="sub-card">
+							<div class="sub-image extra-bg">
+								<div class="sub-label">EXTRA</div>
+								<div class="sub-duration-badge">12 МЕСЯЦЕВ</div>
+							</div>
+							<div class="sub-info">
+								<h3 class="sub-main-title">PS Plus: Extra</h3>
+								<p class="sub-description">
+									Расширенный каталог: сотни хитов для PS4 и PS5
+								</p>
+
+								<div class="sub-benefits">
+									<div class="benefit-item">
+										<svg
+											viewBox="0 0 24 24"
+											fill="none"
+											stroke="currentColor"
+											stroke-width="2"
+										>
+											<polyline points="20 6 9 17 4 12"></polyline>
+										</svg>
+										<span>Более 450 топовых игр в каталоге</span>
+									</div>
+									<div class="benefit-item">
+										<svg
+											viewBox="0 0 24 24"
+											fill="none"
+											stroke="currentColor"
+											stroke-width="2"
+										>
+											<polyline points="20 6 9 17 4 12"></polyline>
+										</svg>
+										<span>Все бонусы Essential включены</span>
+									</div>
+									<div class="benefit-item">
+										<svg
+											viewBox="0 0 24 24"
+											fill="none"
+											stroke="currentColor"
+											stroke-width="2"
+										>
+											<polyline points="20 6 9 17 4 12"></polyline>
+										</svg>
+										<span>Русский язык и техподдержка на весь срок</span>
+									</div>
+								</div>
+
+								<div class="price-selection-area">
+									<label class="price-row sub-price-ps4" style="display: none">
+										<input
+											type="radio"
+											name="sub-extra"
+											value="1 год"
+											data-price="22000"
+											checked
+										/>
+										<div class="custom-radio"></div>
+										<span class="platform-name">Версия для PS4</span>
+										<span class="price-val">22 000 ₸</span>
+									</label>
+									<label class="price-row sub-price-ps5" style="display: none">
+										<input
+											type="radio"
+											name="sub-extra"
+											value="1 год"
+											data-price="24000"
+										/>
+										<div class="custom-radio"></div>
+										<span class="platform-name">Версия для PS5</span>
+										<span class="price-val">24 000 ₸</span>
+									</label>
+								</div>
+
+								<button
+									class="cart-btn main-action"
+									onclick="
+										addToCartSmart(
+											this,
+											'PS Plus Extra',
+											'https://upload.wikimedia.org/wikipedia/commons/2/20/PlayStation_Plus_logo.svg',
+										)
+									"
+								>
+									В КОРЗИНУ
+								</button>
+							</div>
+						</div>
+
+						<div class="sub-card promo">
+							<div class="action-badge">АКЦИЯ</div>
+							<div class="sub-image deluxe-bg">
+								<div class="sub-label">DELUXE</div>
+								<div class="sub-duration-badge">12 МЕСЯЦЕВ</div>
+							</div>
+							<div class="sub-info">
+								<h3 class="sub-main-title">PS Plus: Deluxe</h3>
+								<p class="sub-description">
+									Максимальная подписка с каталогом классики
+								</p>
+
+								<div class="sub-benefits">
+									<div class="benefit-item">
+										<svg
+											viewBox="0 0 24 24"
+											fill="none"
+											stroke="currentColor"
+											stroke-width="2"
+										>
+											<polyline points="20 6 9 17 4 12"></polyline>
+										</svg>
+										<span>Более 700 игр (включая ретро-классику)</span>
+									</div>
+									<div class="benefit-item">
+										<svg
+											viewBox="0 0 24 24"
+											fill="none"
+											stroke="currentColor"
+											stroke-width="2"
+										>
+											<polyline points="20 6 9 17 4 12"></polyline>
+										</svg>
+										<span>Демо-версии новинок и облачный стриминг</span>
+									</div>
+									<div class="benefit-item">
+										<svg
+											viewBox="0 0 24 24"
+											fill="none"
+											stroke="currentColor"
+											stroke-width="2"
+										>
+											<polyline points="20 6 9 17 4 12"></polyline>
+										</svg>
+										<span>Полное сопровождение и гарантия 12 месяцев</span>
+									</div>
+								</div>
+
+								<div class="price-selection-area">
+									<label class="price-row sub-price-ps4" style="display: none">
+										<input
+											type="radio"
+											name="sub-deluxe"
+											value="1 год"
+											data-price="25000"
+											checked
+										/>
+										<div class="custom-radio"></div>
+										<span class="platform-name">Версия для PS4</span>
+										<span class="price-val">25 000 ₸</span>
+									</label>
+									<label class="price-row sub-price-ps5" style="display: none">
+										<input
+											type="radio"
+											name="sub-deluxe"
+											value="1 год"
+											data-price="27000"
+										/>
+										<div class="custom-radio"></div>
+										<span class="platform-name">Версия для PS5</span>
+										<span class="price-val">27 000 ₸</span>
+									</label>
+								</div>
+
+								<button
+									class="cart-btn main-action"
+									onclick="
+										addToCartSmart(
+											this,
+											'PS Plus Deluxe',
+											'https://upload.wikimedia.org/wikipedia/commons/2/20/PlayStation_Plus_logo.svg',
+										)
+									"
+								>
+									В КОРЗИНУ
+								</button>
+							</div>
+						</div>
+
+						<div class="sub-card">
+							<div class="sub-image ea-play-bg">
+								<img
+									src="https://upload.wikimedia.org/wikipedia/commons/0/0d/EA_Play_logo.svg"
+									alt="EA Play"
+									class="ea-logo"
+								/>
+								<div class="sub-duration-badge">12 МЕСЯЦЕВ</div>
+							</div>
+							<div class="sub-info">
+								<h3 class="sub-main-title">EA Play</h3>
+								<p class="sub-description">
+									Лучшие игры от EA: FIFA, UFC, Need for Speed
+								</p>
+
+								<div class="sub-benefits">
+									<div class="benefit-item">
+										<svg
+											viewBox="0 0 24 24"
+											fill="none"
+											stroke="currentColor"
+											stroke-width="2"
+										>
+											<polyline points="20 6 9 17 4 12"></polyline>
+										</svg>
+										<span>Более 55 топовых игр (FC25, UFC, F1 и др.)</span>
+									</div>
+									<div class="benefit-item">
+										<svg
+											viewBox="0 0 24 24"
+											fill="none"
+											stroke="currentColor"
+											stroke-width="2"
+										>
+											<polyline points="20 6 9 17 4 12"></polyline>
+										</svg>
+										<span>Скидки на контент и ранний доступ к хитам</span>
+									</div>
+									<div class="benefit-item">
+										<svg
+											viewBox="0 0 24 24"
+											fill="none"
+											stroke="currentColor"
+											stroke-width="2"
+										>
+											<polyline points="20 6 9 17 4 12"></polyline>
+										</svg>
+										<span>Быстрая активация и техподдержка 24/7</span>
+									</div>
+								</div>
+
+								<div class="price-selection-area">
+									<label class="price-row sub-price-ps4" style="display: none">
+										<input
+											type="radio"
+											name="sub-ea"
+											value="1 год"
+											data-price="13000"
+											checked
+										/>
+										<div class="custom-radio"></div>
+										<span class="platform-name">Версия для PS4</span>
+										<span class="price-val">13 000 ₸</span>
+									</label>
+									<label class="price-row sub-price-ps5" style="display: none">
+										<input
+											type="radio"
+											name="sub-ea"
+											value="1 год"
+											data-price="15000"
+										/>
+										<div class="custom-radio"></div>
+										<span class="platform-name">Версия для PS5</span>
+										<span class="price-val">15 000 ₸</span>
+									</label>
+								</div>
+
+								<button
+									class="cart-btn main-action"
+									onclick="
+										addToCartSmart(
+											this,
+											'EA Play',
+											'https://upload.wikimedia.org/wikipedia/commons/0/0d/EA_Play_logo.svg',
+										)
+									"
+								>
+									В КОРЗИНУ
+								</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section id="games-catalog" style="display: none">
+				<div class="inner-container">
+					<div class="back-btn" onclick="hideGamesCatalog()">
+						<svg
+							width="18"
+							height="18"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2.5"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						>
+							<line x1="19" y1="12" x2="5" y2="12"></line>
+							<polyline points="12 19 5 12 12 5"></polyline>
+						</svg>
+						Назад к выбору категории
+					</div>
+					<h2 class="section-title">
+						КАТАЛОГ <span class="glow-text">ИГР</span>
+					</h2>
+
+					<div class="search-filter-row">
+						<div class="search-wrapper">
+							<svg
+								class="search-icon"
+								width="18"
+								height="18"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+							>
+								<circle cx="11" cy="11" r="8"></circle>
+								<line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+							</svg>
+							<input type="text" placeholder="Поиск игр" id="gameSearch" />
+						</div>
+
+						<div class="main-filters">
+							<button class="genre-tag active" data-category="all">
+								ВСЕ ЖАНРЫ
+							</button>
+
+							<button class="filter-btn" data-status="preorder">
+								ПРЕДЗАКАЗ
+							</button>
+							<button class="filter-btn promo-btn" data-status="promo">
+								АКЦИИ
+							</button>
+						</div>
+					</div>
+
+					<div class="genres-grid">
+						<div class="genre-tag" data-category="новинки">НОВИНКИ</div>
+						<div class="genre-tag" data-category="гонки">ГОНКИ/МАШИНЫ</div>
+						<div class="genre-tag" data-category="детские">ДЕТСКИЕ ИГРЫ</div>
+						<div class="genre-tag" data-category="vr">ИГРЫ ДЛЯ VR</div>
+						<div class="genre-tag" data-category="двоих">ИГРЫ НА ДВОИХ</div>
+						<div class="genre-tag" data-category="мир">ОТКРЫТЫЙ МИР</div>
+						<div class="genre-tag" data-category="приключения">ПРИКЛЮЧЕНИЯ</div>
+						<div class="genre-tag" data-category="симуляторы">СИМУЛЯТОРЫ</div>
+						<div class="genre-tag" data-category="спорт">СПОРТИВНЫЕ ИГРЫ</div>
+						<div class="genre-tag" data-category="стратегии">СТРАТЕГИИ</div>
+						<div class="genre-tag" data-category="сюжет">СЮЖЕТНЫЕ ИГРЫ</div>
+						<div class="genre-tag" data-category="файтинги">ФАЙТИНГИ</div>
+						<div class="genre-tag" data-category="хоррор">ХОРРОР</div>
+						<div class="genre-tag" data-category="шутеры">ШУТЕРЫ/БОЕВИКИ</div>
+					</div>
+
+					<div class="games-catalog-grid">
+						<div
+							class="game-card"
+							data-category="гонки сюжет vr мир"
+							data-platform="both"
+						>
+							<div class="game-image-container">
+								<img src="gran.webp" class="game-image" alt="Gran Turismo 7" />
+								<div class="image-overlay"></div>
+								<div class="discount-badge">АКЦИЯ</div>
+
+								<div class="game-categories-overlay">
+									<span class="category-tag-white">ГОНКИ/МАШИНЫ</span>
+									<span class="category-tag-white">СЮЖЕТНЫЕ ИГРЫ</span>
+									<span class="category-tag-white">ОТКРЫТЫЙ МИР</span>
+									<span class="category-tag-white">ИГРЫ ДЛЯ VR</span>
+								</div>
+							</div>
+
+							<div class="game-info">
+								<h3 class="game-title">Gran Turismo 7</h3>
+
+								<div class="price-list-selector">
+									<label class="price-option">
+										<input
+											type="radio"
+											name="gt7-version"
+											value="Без интернета"
+											data-price="3000"
+											checked
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Без интернета</span>
+											</div>
+											<span class="price-value">3 000 ₸</span>
+										</div>
+									</label>
+
+									<label class="price-option">
+										<input
+											type="radio"
+											name="gt7-version"
+											value="С интернетом"
+											data-price="5000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">С интернетом</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">5 000 ₸</span>
+										</div>
+									</label>
+
+									<label class="price-option universal-ps4">
+										<input
+											type="radio"
+											name="gt7-version"
+											value="Универсал PS4"
+											data-price="8000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS4</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">8 000 ₸</span>
+										</div>
+									</label>
+
+									<label class="price-option universal-ps5">
+										<input
+											type="radio"
+											name="gt7-version"
+											value="Универсал PS5"
+											data-price="10000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS5</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">10 000 ₸</span>
+										</div>
+									</label>
+								</div>
+
+								<button
+									class="add-to-cart-btn"
+									onclick="addToCartSmart(this, 'Gran Turismo 7', 'gran.webp')"
+								>
+									В КОРЗИНУ
+								</button>
+							</div>
+						</div>
+
+						<div
+							class="game-card"
+							data-category="мир двоих приключения vr"
+							data-platform="both"
+						>
+							<div class="game-image-container">
+								<img src="mine.jpeg" class="game-image" alt="Minecraft" />
+								<span class="action-badge">АКЦИЯ -20%</span>
+								<div class="image-overlay"></div>
+
+								<div class="game-categories-overlay">
+									<span class="category-tag-white">ОТКРЫТЫЙ МИР</span>
+									<span class="category-tag-white">ИГРЫ НА ДВОИХ</span>
+									<span class="category-tag-white">ПРИКЛЮЧЕНИЯ</span>
+									<span class="category-tag-white">ИГРЫ ДЛЯ VR</span>
+								</div>
+							</div>
+
+							<div class="game-info">
+								<h3 class="game-title">Minecraft</h3>
+
+								<div class="price-list-selector">
+									<label class="price-option">
+										<input
+											type="radio"
+											name="mine-v"
+											value="Без интернета"
+											data-price="3200"
+											checked
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Без интернета</span>
+											</div>
+											<div class="price-wrapper">
+												<span class="old-price">4 000 ₸</span>
+												<span class="price-value">3 200 ₸</span>
+											</div>
+										</div>
+									</label>
+
+									<label class="price-option">
+										<input
+											type="radio"
+											name="mine-v"
+											value="С интернетом"
+											data-price="4800"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">С интернетом</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<div class="price-wrapper">
+												<span class="old-price">6 000 ₸</span>
+												<span class="price-value">4 800 ₸</span>
+											</div>
+										</div>
+									</label>
+
+									<label class="price-option universal-ps4">
+										<input
+											type="radio"
+											name="mine-v"
+											value="Универсал PS4"
+											data-price="6400"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS4</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<div class="price-wrapper">
+												<span class="old-price">8 000 ₸</span>
+												<span class="price-value">6 400 ₸</span>
+											</div>
+										</div>
+									</label>
+
+									<label class="price-option universal-ps5">
+										<input
+											type="radio"
+											name="mine-v"
+											value="Универсал PS5"
+											data-price="8000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS5</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<div class="price-wrapper">
+												<span class="old-price">10 000 ₸</span>
+												<span class="price-value">8 000 ₸</span>
+											</div>
+										</div>
+									</label>
+								</div>
+
+								<button
+									class="add-to-cart-btn"
+									onclick="addToCartSmart(this, 'Minecraft', 'mine.jpeg')"
+								>
+									В КОРЗИНУ
+								</button>
+							</div>
+						</div>
+
+						<div
+							class="game-card"
+							data-category="спорт новинки"
+							data-platform="both"
+						>
+							<div class="game-image-container">
+								<img src="fc26.jpeg" class="game-image" alt="FC-26" />
+								<div class="image-overlay"></div>
+								<div class="game-categories-overlay">
+									<span class="category-tag-white">СПОРТ</span>
+									<span class="category-tag-white">ФУТБОЛ</span>
+									<span class="category-tag-white">НОВИНКА</span>
+								</div>
+							</div>
+							<div class="game-info">
+								<h3 class="game-title">FC-26</h3>
+								<div class="price-list-selector">
+									<label class="price-option">
+										<input
+											type="radio"
+											name="fc26-version"
+											value="Без интернета"
+											data-price="4000"
+											checked
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Без интернета</span>
+											</div>
+											<span class="price-value">4 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option">
+										<input
+											type="radio"
+											name="fc26-version"
+											value="С интернетом"
+											data-price="8000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">С интернетом</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">8 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps4">
+										<input
+											type="radio"
+											name="fc26-version"
+											value="Универсал"
+											data-price="7000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS4</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">7 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps5">
+										<input
+											type="radio"
+											name="fc26-version"
+											value="Универсал"
+											data-price="13000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS5</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">13 000 ₸</span>
+										</div>
+									</label>
+								</div>
+								<button
+									class="add-to-cart-btn"
+									onclick="addToCartSmart(this, 'FC-26', 'fc26.jpeg')"
+								>
+									В КОРЗИНУ
+								</button>
+							</div>
+						</div>
+
+						<div
+							class="game-card"
+							data-category="файтинги спорт новинки"
+							data-platform="ps5"
+						>
+							<div class="game-image-container">
+								<img src="ufc5.jpeg" class="game-image" alt="UFC 5" />
+								<div class="image-overlay"></div>
+								<div class="game-categories-overlay">
+									<span class="category-tag-white">ФАЙТИНГ</span>
+									<span class="category-tag-white">СПОРТ</span>
+									<span class="category-tag-white">НОВИНКА</span>
+									<span class="category-tag-white">ДЛЯ ДВОИХ</span>
+								</div>
+							</div>
+
+							<div class="game-info">
+								<h3 class="game-title">UFC 5</h3>
+
+								<div class="price-list-selector">
+									<label class="price-option">
+										<input
+											type="radio"
+											name="ufc5-version"
+											value="Без интернета"
+											data-price="5000"
+											checked
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Без интернета</span>
+											</div>
+											<span class="price-value">5 000 ₸</span>
+										</div>
+									</label>
+
+									<label class="price-option">
+										<input
+											type="radio"
+											name="ufc5-version"
+											value="С интернетом"
+											data-price="8000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">С интернетом</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">8 000 ₸</span>
+										</div>
+									</label>
+
+									<label class="price-option universal-ps5">
+										<input
+											type="radio"
+											name="ufc5-version"
+											value="Универсал"
+											data-price="10000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS5</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">10 000 ₸</span>
+										</div>
+									</label>
+								</div>
+
+								<button
+									class="add-to-cart-btn"
+									onclick="addToCartSmart(this, 'UFC 5', 'ufc5.jpeg')"
+								>
+									В КОРЗИНУ
+								</button>
+							</div>
+						</div>
+
+						<div
+							class="game-card"
+							data-category="хоррор новинки сюжет"
+							data-platform="ps5"
+						>
+							<div class="game-image-container">
+								<img
+									src="resident.avif"
+									class="game-image"
+									alt="Resident Evil Requiem"
+								/>
+								<div class="image-overlay"></div>
+								<div class="game-categories-overlay">
+									<span class="category-tag-white">ХОРРОР</span>
+									<span class="category-tag-white">НОВИНКА</span>
+									<span class="category-tag-white">СЮЖЕТ</span>
+								</div>
+							</div>
+							<div class="game-info">
+								<h3 class="game-title">Resident Evil Requiem</h3>
+								<div class="price-list-selector">
+									<label class="price-option">
+										<input
+											type="radio"
+											name="re_requiem-version"
+											value="Без интернета"
+											data-price="9000"
+											checked
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Без интернета</span>
+											</div>
+											<span class="price-value">9 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option">
+										<input
+											type="radio"
+											name="re_requiem-version"
+											value="Только с интернетом"
+											data-price="17000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">С интернетом</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">17 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps5">
+										<input
+											type="radio"
+											name="re_requiem-version"
+											value="Универсал PS5"
+											data-price="20000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS5</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">20 000 ₸</span>
+										</div>
+									</label>
+								</div>
+								<button
+									class="add-to-cart-btn"
+									onclick="
+										addToCartSmart(
+											this,
+											'Resident Evil Requiem',
+											'resident.avif',
+										)
+									"
+								>
+									В КОРЗИНУ
+								</button>
+							</div>
+						</div>
+
+						<div
+							class="game-card"
+							data-category="приключения новинки хоррор"
+							data-platform="ps5"
+						>
+							<div class="game-image-container">
+								<img src="reanimal.avif" class="game-image" alt="Reanimal" />
+								<div class="image-overlay"></div>
+								<div class="game-categories-overlay">
+									<span class="category-tag-white">ПРИКЛЮЧЕНИЯ</span>
+									<span class="category-tag-white">ХОРРОР</span>
+									<span class="category-tag-white">НОВИНКА</span>
+								</div>
+							</div>
+							<div class="game-info">
+								<h3 class="game-title">Reanimal</h3>
+								<div class="price-list-selector">
+									<label class="price-option">
+										<input
+											type="radio"
+											name="reanimal-version"
+											value="Без интернета"
+											data-price="5000"
+											checked
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Без интернета</span>
+											</div>
+											<span class="price-value">5 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option">
+										<input
+											type="radio"
+											name="reanimal-version"
+											value="Только с интернетом"
+											data-price="9000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">С интернетом</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">9 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps5">
+										<input
+											type="radio"
+											name="reanimal-version"
+											value="Универсал"
+											data-price="12000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS5</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">12 000 ₸</span>
+										</div>
+									</label>
+								</div>
+								<button
+									class="add-to-cart-btn"
+									onclick="addToCartSmart(this, 'Reanimal', 'reanimal.avif')"
+								>
+									В КОРЗИНУ
+								</button>
+							</div>
+						</div>
+
+						<div
+							class="game-card"
+							data-category="шутеры новинки сюжет"
+							data-platform="both"
+						>
+							<div class="game-image-container">
+								<img
+									src="blackops7.avif"
+									class="game-image"
+									alt="Call of Duty Black Ops 7"
+								/>
+								<div class="image-overlay"></div>
+								<div class="game-categories-overlay">
+									<span class="category-tag-white">ШУТЕР</span>
+									<span class="category-tag-white">ОНЛАЙН</span>
+									<span class="category-tag-white">НОВИНКА</span>
+									<span class="category-tag-white">СЮЖЕТ</span>
+								</div>
+							</div>
+							<div class="game-info">
+								<h3 class="game-title">COD Black Ops 7</h3>
+								<div class="price-list-selector">
+									<label class="price-option">
+										<input
+											type="radio"
+											name="cod7-version"
+											value="Только с интернетом"
+											data-price="22000"
+											checked
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">С интернетом</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">22 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps4">
+										<input
+											type="radio"
+											name="cod7-version"
+											value="Универсал PS4"
+											data-price="20000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS4</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">20 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps5">
+										<input
+											type="radio"
+											name="cod7-version"
+											value="Универсал PS5"
+											data-price="27000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS5</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">27 000 ₸</span>
+										</div>
+									</label>
+								</div>
+								<button
+									class="add-to-cart-btn"
+									onclick="
+										addToCartSmart(
+											this,
+											'Call of Duty Black Ops 7',
+											'blackops7.avif',
+										)
+									"
+								>
+									В КОРЗИНУ
+								</button>
+							</div>
+						</div>
+
+						<div
+							class="game-card"
+							data-category="новинки гонки спорт симуляторы"
+							data-platform="ps5"
+						>
+							<div class="game-image-container">
+								<img src="f1.jpeg" class="game-image" alt="F1 2025" />
+								<div class="image-overlay"></div>
+								<div class="game-categories-overlay">
+									<span class="category-tag-white">ГОНКИ</span>
+									<span class="category-tag-white">СПОРТ</span>
+									<span class="category-tag-white">НОВИНКА</span>
+									<span class="category-tag-white">СИМУЛЯТОР</span>
+								</div>
+							</div>
+							<div class="game-info">
+								<h3 class="game-title">F1 2025</h3>
+								<div class="price-list-selector">
+									<label class="price-option">
+										<input
+											type="radio"
+											name="f125-version"
+											value="Без интернета"
+											data-price="9000"
+											checked
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Без интернета</span>
+											</div>
+											<span class="price-value">9 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option">
+										<input
+											type="radio"
+											name="f125-version"
+											value="Только с интернетом"
+											data-price="18000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">С интернетом</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">18 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps5">
+										<input
+											type="radio"
+											name="f125-version"
+											value="Универсал PS5"
+											data-price="20000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS5</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">20 000 ₸</span>
+										</div>
+									</label>
+								</div>
+								<button
+									class="add-to-cart-btn"
+									onclick="addToCartSmart(this, 'F1 2025', 'f1.jpeg')"
+								>
+									В КОРЗИНУ
+								</button>
+							</div>
+						</div>
+
+						<div
+							class="game-card"
+							data-category="новинки мир сюжет приключения"
+							data-platform="ps5"
+						>
+							<div class="game-image-container">
+								<img
+									src="mafia.jpeg"
+									class="game-image"
+									alt="Mafia The Old Country"
+								/>
+								<div class="image-overlay"></div>
+								<div class="game-categories-overlay">
+									<span class="category-tag-white">ОТКРЫТЫЙ МИР</span>
+									<span class="category-tag-white">СЮЖЕТ</span>
+									<span class="category-tag-white">НОВИНКА</span>
+									<span class="category-tag-white">ПРИКЛЮЧЕНИЯ</span>
+								</div>
+							</div>
+							<div class="game-info">
+								<h3 class="game-title">Mafia: The Old Country</h3>
+								<div class="price-list-selector">
+									<label class="price-option">
+										<input
+											type="radio"
+											name="mafia-version"
+											value="Без интернета"
+											data-price="9000"
+											checked
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Без интернета</span>
+											</div>
+											<span class="price-value">9 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option">
+										<input
+											type="radio"
+											name="mafia-version"
+											value="Только с интернетом"
+											data-price="16000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">С интернетом</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">16 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps5">
+										<input
+											type="radio"
+											name="mafia-version"
+											value="Универсал PS5"
+											data-price="19000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS5</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">19 000 ₸</span>
+										</div>
+									</label>
+								</div>
+								<button
+									class="add-to-cart-btn"
+									onclick="
+										addToCartSmart(this, 'Mafia The Old Country', 'mafia.jpeg')
+									"
+								>
+									В КОРЗИНУ
+								</button>
+							</div>
+						</div>
+
+						<div
+							class="game-card"
+							data-category="новинки спорт симуляторы"
+							data-platform="both"
+						>
+							<div class="game-image-container">
+								<img src="nba.jpeg" class="game-image" alt="NBA 2K26" />
+								<div class="image-overlay"></div>
+								<div class="game-categories-overlay">
+									<span class="category-tag-white">СПОРТ</span>
+									<span class="category-tag-white">СИМУЛЯТОР</span>
+									<span class="category-tag-white">НОВИНКА</span>
+								</div>
+							</div>
+							<div class="game-info">
+								<h3 class="game-title">NBA 2K26</h3>
+								<div class="price-list-selector">
+									<label class="price-option">
+										<input
+											type="radio"
+											name="nba26-v"
+											value="Без интернета"
+											data-price="8000"
+											checked
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Без интернета</span>
+											</div>
+											<span class="price-value">8 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option">
+										<input
+											type="radio"
+											name="nba26-v"
+											value="С интернетом"
+											data-price="16000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">С интернетом</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">16 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps4">
+										<input
+											type="radio"
+											name="nba26-v"
+											value="Универсал PS4"
+											data-price="15000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS4</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">15 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps5">
+										<input
+											type="radio"
+											name="nba26-v"
+											value="Универсал PS5"
+											data-price="20000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS5</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">20 000 ₸</span>
+										</div>
+									</label>
+								</div>
+								<button
+									class="add-to-cart-btn"
+									onclick="addToCartSmart(this, 'NBA 2K26', 'nba.jpeg')"
+								>
+									В КОРЗИНУ
+								</button>
+							</div>
+						</div>
+
+						<div
+							class="game-card"
+							data-category="новинки шутеры мир сюжет"
+							data-platform="ps5"
+						>
+							<div class="game-image-container">
+								<img
+									src="stalker2.avif"
+									class="game-image"
+									alt="S.T.A.L.K.E.R. 2"
+								/>
+								<div class="image-overlay"></div>
+								<div class="game-categories-overlay">
+									<span class="category-tag-white">ШУТЕР</span>
+									<span class="category-tag-white">ОТКРЫТЫЙ МИР</span>
+									<span class="category-tag-white">СЮЖЕТ</span>
+									<span class="category-tag-white">НОВИНКА</span>
+								</div>
+							</div>
+							<div class="game-info">
+								<h3 class="game-title">S.T.A.L.K.E.R. 2</h3>
+								<div class="price-list-selector">
+									<label class="price-option">
+										<input
+											type="radio"
+											name="st2-v"
+											value="Без интернета"
+											data-price="8000"
+											checked
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Без интернета</span>
+											</div>
+											<span class="price-value">8 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option">
+										<input
+											type="radio"
+											name="st2-v"
+											value="С интернетом"
+											data-price="14000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">С интернетом</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">14 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps5">
+										<input
+											type="radio"
+											name="st2-v"
+											value="Универсал PS5"
+											data-price="16000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS5</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">16 000 ₸</span>
+										</div>
+									</label>
+								</div>
+								<button
+									class="add-to-cart-btn"
+									onclick="
+										addToCartSmart(this, 'S.T.A.L.K.E.R. 2', 'stalker2.avif')
+									"
+								>
+									В КОРЗИНУ
+								</button>
+							</div>
+						</div>
+
+						<div
+							class="game-card"
+							data-category="новинки хоррор приключения двоих"
+							data-platform="both"
+						>
+							<div class="game-image-container">
+								<img
+									src="little3.jpg"
+									class="game-image"
+									alt="Little Nightmares III"
+								/>
+								<div class="image-overlay"></div>
+								<div class="game-categories-overlay">
+									<span class="category-tag-white">ХОРРОР</span>
+									<span class="category-tag-white">ПРИКЛЮЧЕНИЯ</span>
+									<span class="category-tag-white">НА ДВОИХ</span>
+									<span class="category-tag-white">НОВИНКА</span>
+								</div>
+							</div>
+							<div class="game-info">
+								<h3 class="game-title">Little Nightmares III</h3>
+								<div class="price-list-selector">
+									<label class="price-option">
+										<input
+											type="radio"
+											name="ln3-v"
+											value="Без интернета"
+											data-price="5000"
+											checked
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Без интернета</span>
+											</div>
+											<span class="price-value">5 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option">
+										<input
+											type="radio"
+											name="ln3-v"
+											value="С интернетом"
+											data-price="8000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">С интернетом</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">8 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps5">
+										<input
+											type="radio"
+											name="ln3-v"
+											value="Универсал"
+											data-price="10000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS5</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">10 000 ₸</span>
+										</div>
+									</label>
+								</div>
+								<button
+									class="add-to-cart-btn"
+									onclick="
+										addToCartSmart(this, 'Little Nightmares III', 'little3.jpg')
+									"
+								>
+									В КОРЗИНУ
+								</button>
+							</div>
+						</div>
+
+						<div
+							class="game-card"
+							data-category="новинки сюжет мир приключения"
+							data-platform="ps5"
+						>
+							<div class="game-image-container">
+								<img src="ghost.avif" class="game-image" alt="GHOST OF YOTEI" />
+								<div class="image-overlay"></div>
+								<div class="game-categories-overlay">
+									<span class="category-tag-white">СЮЖЕТ</span>
+									<span class="category-tag-white">ОТКРЫТЫЙ МИР</span>
+									<span class="category-tag-white">ПРИКЛЮЧЕНИЯ</span>
+									<span class="category-tag-white">НОВИНКА</span>
+								</div>
+							</div>
+							<div class="game-info">
+								<h3 class="game-title">GHOST OF YOTEI</h3>
+								<div class="price-list-selector">
+									<label class="price-option">
+										<input
+											type="radio"
+											name="yotei-v"
+											value="Без интернета"
+											data-price="8000"
+											checked
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Без интернета</span>
+											</div>
+											<span class="price-value">8 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option">
+										<input
+											type="radio"
+											name="yotei-v"
+											value="С интернетом"
+											data-price="16000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">С интернетом</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">16 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps5">
+										<input
+											type="radio"
+											name="yotei-v"
+											value="Универсал PS5"
+											data-price="22000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS5</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">22 000 ₸</span>
+										</div>
+									</label>
+								</div>
+								<button
+									class="add-to-cart-btn"
+									onclick="addToCartSmart(this, 'GHOST OF YOTEI', 'ghost.avif')"
+								>
+									В КОРЗИНУ
+								</button>
+							</div>
+						</div>
+
+						<div
+							class="game-card"
+							data-category="сюжет приключения шутеры"
+							data-platform="ps5"
+						>
+							<div class="game-image-container">
+								<img
+									src="blackmyth.jpg"
+									class="game-image"
+									alt="Black Myth Wu Kong"
+								/>
+								<div class="image-overlay"></div>
+								<div class="game-categories-overlay">
+									<span class="category-tag-white">RPG</span>
+									<span class="category-tag-white">СЮЖЕТ</span>
+									<span class="category-tag-white">ПРИКЛЮЧЕНИЯ</span>
+									<span class="category-tag-white">ЭКШЕН</span>
+								</div>
+							</div>
+							<div class="game-info">
+								<h3 class="game-title">Black Myth Wu Kong</h3>
+								<div class="price-list-selector">
+									<label class="price-option">
+										<input
+											type="radio"
+											name="wukong-v"
+											value="Без интернета"
+											data-price="7000"
+											checked
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Без интернета</span>
+											</div>
+											<span class="price-value">7 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option">
+										<input
+											type="radio"
+											name="wukong-v"
+											value="С интернетом"
+											data-price="15000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">С интернетом</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">15 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps5">
+										<input
+											type="radio"
+											name="wukong-v"
+											value="Универсал"
+											data-price="18000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS5</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">18 000 ₸</span>
+										</div>
+									</label>
+								</div>
+								<button
+									class="add-to-cart-btn"
+									onclick="
+										addToCartSmart(this, 'Black Myth Wu Kong', 'blackmyth.jpg')
+									"
+								>
+									В КОРЗИНУ
+								</button>
+							</div>
+						</div>
+
+						<div
+							class="game-card"
+							data-category="мир сюжет приключения"
+							data-platform="both"
+						>
+							<div class="game-image-container">
+								<img
+									src="mirage.avif"
+									class="game-image"
+									alt="Assassin’s Mirage"
+								/>
+								<div class="image-overlay"></div>
+								<div class="game-categories-overlay">
+									<span class="category-tag-white">ОТКРЫТЫЙ МИР</span>
+									<span class="category-tag-white">СЮЖЕТ</span>
+									<span class="category-tag-white">ПРИКЛЮЧЕНИЯ</span>
+									<span class="category-tag-white">СТЕЛС</span>
+								</div>
+							</div>
+							<div class="game-info">
+								<h3 class="game-title">Assassin’s Mirage</h3>
+								<div class="price-list-selector">
+									<label class="price-option">
+										<input
+											type="radio"
+											name="mirage-v"
+											value="Без интернета"
+											data-price="7000"
+											checked
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Без интернета</span>
+											</div>
+											<span class="price-value">7 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option">
+										<input
+											type="radio"
+											name="mirage-v"
+											value="С интернетом"
+											data-price="10000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">С интернетом</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">10 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps4">
+										<input
+											type="radio"
+											name="mirage-v"
+											value="Универсал PS4"
+											data-price="10000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS4</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">10 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps5">
+										<input
+											type="radio"
+											name="mirage-v"
+											value="Универсал PS5"
+											data-price="14000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS5</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">14 000 ₸</span>
+										</div>
+									</label>
+								</div>
+								<button
+									class="add-to-cart-btn"
+									onclick="
+										addToCartSmart(this, 'Assassin’s Mirage', 'mirage.avif')
+									"
+								>
+									В КОРЗИНУ
+								</button>
+							</div>
+						</div>
+
+						<div
+							class="game-card"
+							data-category="новинки спорт симуляторы"
+							data-platform="ps5"
+						>
+							<div class="game-image-container">
+								<img src="nhl.avif" class="game-image" alt="NHL 26" />
+								<div class="image-overlay"></div>
+							</div>
+							<div class="game-info">
+								<h3 class="game-title">NHL 26</h3>
+								<div class="price-list-selector">
+									<label class="price-option">
+										<input
+											type="radio"
+											name="nhl26-v"
+											value="Без интернета"
+											data-price="8000"
+											checked
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Без интернета</span>
+											</div>
+											<span class="price-value">8 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option">
+										<input
+											type="radio"
+											name="nhl26-v"
+											value="С интернетом"
+											data-price="14000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">С интернетом</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">14 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps5">
+										<input
+											type="radio"
+											name="nhl26-v"
+											value="Универсал PS5"
+											data-price="17000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS5</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">17 000 ₸</span>
+										</div>
+									</label>
+								</div>
+								<button
+									class="add-to-cart-btn"
+									onclick="addToCartSmart(this, 'NHL 26', 'nhl.avif')"
+								>
+									В КОРЗИНУ
+								</button>
+							</div>
+						</div>
+
+						<div
+							class="game-card"
+							data-category="сюжет приключения хоррор"
+							data-platform="ps5"
+						>
+							<div class="game-image-container">
+								<img
+									src="tlou2ps5.avif"
+									class="game-image"
+									alt="Одни из нас 2 Remastered"
+								/>
+								<div class="image-overlay"></div>
+							</div>
+							<div class="game-info">
+								<h3 class="game-title">Одни из нас 2 Remastered</h3>
+								<div class="price-list-selector">
+									<label class="price-option">
+										<input
+											type="radio"
+											name="tlou2ps5-v"
+											value="Без интернета"
+											data-price="7000"
+											checked
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Без интернета</span>
+											</div>
+											<span class="price-value">7 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option">
+										<input
+											type="radio"
+											name="tlou2ps5-v"
+											value="С интернетом"
+											data-price="11000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">С интернетом</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">11 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps5">
+										<input
+											type="radio"
+											name="tlou2ps5-v"
+											value="Универсал PS5"
+											data-price="14000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS5</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">14 000 ₸</span>
+										</div>
+									</label>
+								</div>
+								<button
+									class="add-to-cart-btn"
+									onclick="
+										addToCartSmart(
+											this,
+											'Одни из нас 2 Remastered',
+											'tlou2ps5.avif',
+										)
+									"
+								>
+									В КОРЗИНУ
+								</button>
+							</div>
+						</div>
+
+						<div
+							class="game-card"
+							data-category="новинки шутеры сюжет"
+							data-platform="both"
+						>
+							<div class="game-image-container">
+								<img
+									src="cod6.avif"
+									class="game-image"
+									alt="Call of Duty Black Ops 6"
+								/>
+								<div class="image-overlay"></div>
+							</div>
+							<div class="game-info">
+								<h3 class="game-title">COD Black Ops 6</h3>
+								<div class="price-list-selector">
+									<label class="price-option">
+										<input
+											type="radio"
+											name="bo6-v"
+											value="С интернетом"
+											data-price="18000"
+											checked
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">С интернетом</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">18 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps4">
+										<input
+											type="radio"
+											name="bo6-v"
+											value="Универсал PS4"
+											data-price="15000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS4</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">15 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps5">
+										<input
+											type="radio"
+											name="bo6-v"
+											value="Универсал PS5"
+											data-price="23000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS5</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">23 000 ₸</span>
+										</div>
+									</label>
+								</div>
+								<button
+									class="add-to-cart-btn"
+									onclick="addToCartSmart(this, 'COD Black Ops 6', 'cod6.avif')"
+								>
+									В КОРЗИНУ
+								</button>
+							</div>
+						</div>
+
+						<div
+							class="game-card"
+							data-category="мир сюжет хоррор"
+							data-platform="both"
+						>
+							<div class="game-image-container">
+								<img src="daysgone.webp" class="game-image" alt="Жизнь после" />
+								<div class="image-overlay"></div>
+							</div>
+							<div class="game-info">
+								<h3 class="game-title">Days Gone</h3>
+								<div class="price-list-selector">
+									<label class="price-option">
+										<input
+											type="radio"
+											name="daysgone-v"
+											value="Без интернета"
+											data-price="4000"
+											checked
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Без интернета</span>
+											</div>
+											<span class="price-value">4 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option">
+										<input
+											type="radio"
+											name="daysgone-v"
+											value="С интернетом"
+											data-price="8000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">С интернетом</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">8 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps4">
+										<input
+											type="radio"
+											name="daysgone-v"
+											value="Универсал PS4"
+											data-price="10000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS4</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">10 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps5">
+										<input
+											type="radio"
+											name="daysgone-v"
+											value="Универсал PS5"
+											data-price="10000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS5</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">10 000 ₸</span>
+										</div>
+									</label>
+								</div>
+								<button
+									class="add-to-cart-btn"
+									onclick="addToCartSmart(this, 'Days Gone', 'daysgone.webp')"
+								>
+									В КОРЗИНУ
+								</button>
+							</div>
+						</div>
+
+						<div
+							class="game-card"
+							data-category="сюжет приключения мир"
+							data-platform="both"
+						>
+							<div class="game-image-container">
+								<img
+									src="batman.avif"
+									class="game-image"
+									alt="Batman Arkham Collection"
+								/>
+								<div class="image-overlay"></div>
+							</div>
+							<div class="game-info">
+								<h3 class="game-title">Batman Arkham Collection</h3>
+								<div class="price-list-selector">
+									<label class="price-option">
+										<input
+											type="radio"
+											name="batman-v"
+											value="Без интернета"
+											data-price="4000"
+											checked
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Без интернета</span>
+											</div>
+											<span class="price-value">4 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option">
+										<input
+											type="radio"
+											name="batman-v"
+											value="С интернетом"
+											data-price="6500"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">С интернетом</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">6 500 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps4">
+										<input
+											type="radio"
+											name="batman-v"
+											value="Универсал PS4"
+											data-price="8000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS4</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">8 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps5">
+										<input
+											type="radio"
+											name="batman-v"
+											value="Универсал PS5"
+											data-price="8000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS5</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">8 000 ₸</span>
+										</div>
+									</label>
+								</div>
+								<button
+									class="add-to-cart-btn"
+									onclick="
+										addToCartSmart(this, 'Batman Collection', 'batman.avif')
+									"
+								>
+									В КОРЗИНУ
+								</button>
+							</div>
+						</div>
+
+						<div
+							class="game-card"
+							data-category="сюжет приключения хоррор"
+							data-platform="both"
+						>
+							<div class="game-image-container">
+								<img src="tlou2.avif" class="game-image" alt="Одни из нас 2" />
+								<div class="image-overlay"></div>
+							</div>
+							<div class="game-info">
+								<h3 class="game-title">The Last of Us Part II</h3>
+								<div class="price-list-selector">
+									<label class="price-option">
+										<input
+											type="radio"
+											name="tlou2-v"
+											value="Без интернета"
+											data-price="5000"
+											checked
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Без интернета</span>
+											</div>
+											<span class="price-value">5 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option">
+										<input
+											type="radio"
+											name="tlou2-v"
+											value="С интернетом"
+											data-price="8500"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">С интернетом</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">8 500 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps4">
+										<input
+											type="radio"
+											name="tlou2-v"
+											value="Универсал PS4"
+											data-price="10000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS4</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">10 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps5">
+										<input
+											type="radio"
+											name="tlou2-v"
+											value="Универсал PS5"
+											data-price="10000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS5</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">10 000 ₸</span>
+										</div>
+									</label>
+								</div>
+								<button
+									class="add-to-cart-btn"
+									onclick="addToCartSmart(this, 'Одни из нас 2', 'tlou2.avif')"
+								>
+									В КОРЗИНУ
+								</button>
+							</div>
+						</div>
+
+						<div
+							class="game-card"
+							data-category="гонки мир симуляторы"
+							data-platform="ps5"
+						>
+							<div class="game-image-container">
+								<img
+									src="forza.avif"
+									class="game-image"
+									alt="Forza Horizon 5"
+								/>
+								<div class="image-overlay"></div>
+							</div>
+							<div class="game-info">
+								<h3 class="game-title">Forza Horizon 5</h3>
+								<div class="price-list-selector">
+									<label class="price-option">
+										<input
+											type="radio"
+											name="forza-v"
+											value="Без интернета"
+											data-price="5000"
+											checked
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Без интернета</span>
+											</div>
+											<span class="price-value">5 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option">
+										<input
+											type="radio"
+											name="forza-v"
+											value="С интернетом"
+											data-price="9000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">С интернетом</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">9 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps5">
+										<input
+											type="radio"
+											name="forza-v"
+											value="Универсал"
+											data-price="12000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS5</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">12 000 ₸</span>
+										</div>
+									</label>
+								</div>
+								<button
+									class="add-to-cart-btn"
+									onclick="
+										addToCartSmart(this, 'Forza Horizon 5', 'forza.avif')
+									"
+								>
+									В КОРЗИНУ
+								</button>
+							</div>
+						</div>
+
+						<div
+							class="game-card"
+							data-category="новинки шутеры сюжет"
+							data-platform="ps5"
+						>
+							<div class="game-image-container">
+								<img src="split.avif" class="game-image" alt="Split Fiction" />
+								<div class="image-overlay"></div>
+							</div>
+							<div class="game-info">
+								<h3 class="game-title">Split Fiction</h3>
+								<div class="price-list-selector">
+									<label class="price-option">
+										<input
+											type="radio"
+											name="split-v"
+											value="Без интернета"
+											data-price="7000"
+											checked
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Без интернета</span>
+											</div>
+											<span class="price-value">7 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option">
+										<input
+											type="radio"
+											name="split-v"
+											value="С интернетом"
+											data-price="15000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">С интернетом</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">15 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps5">
+										<input
+											type="radio"
+											name="split-v"
+											value="Универсал"
+											data-price="17000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS5</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">17 000 ₸</span>
+										</div>
+									</label>
+								</div>
+								<button
+									class="add-to-cart-btn"
+									onclick="addToCartSmart(this, 'Split Fiction', 'split.avif')"
+								>
+									В КОРЗИНУ
+								</button>
+							</div>
+						</div>
+						<div
+							class="game-card"
+							data-category="спорт симуляторы"
+							data-platform="ps5"
+						>
+							<div class="game-image-container">
+								<img src="nhl25.avif" class="game-image" alt="NHL 25" />
+								<div class="image-overlay"></div>
+							</div>
+							<div class="game-info">
+								<h3 class="game-title">NHL 25</h3>
+								<div class="price-list-selector">
+									<label class="price-option">
+										<input
+											type="radio"
+											name="nhl25-v"
+											value="Без интернета"
+											data-price="7000"
+											checked
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Без интернета</span>
+											</div>
+											<span class="price-value">7 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option">
+										<input
+											type="radio"
+											name="nhl25-v"
+											value="С интернетом"
+											data-price="13000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">С интернетом</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">13 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps5">
+										<input
+											type="radio"
+											name="nhl25-v"
+											value="Универсал PS5"
+											data-price="16000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS5</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">16 000 ₸</span>
+										</div>
+									</label>
+								</div>
+								<button
+									class="add-to-cart-btn"
+									onclick="addToCartSmart(this, 'NHL 25', 'nhl25.avif')"
+								>
+									В КОРЗИНУ
+								</button>
+							</div>
+						</div>
+
+						<div
+							class="game-card"
+							data-category="сюжет приключения"
+							data-platform="both"
+						>
+							<div class="game-image-container">
+								<img
+									src="unch.avif"
+									class="game-image"
+									alt="Uncharted Collection"
+								/>
+								<div class="image-overlay"></div>
+							</div>
+							<div class="game-info">
+								<h3 class="game-title">Uncharted Collection</h3>
+								<div class="price-list-selector">
+									<label class="price-option">
+										<input
+											type="radio"
+											name="uncharted-v"
+											value="Без интернета"
+											data-price="4500"
+											checked
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Без интернета</span>
+											</div>
+											<span class="price-value">4 500 ₸</span>
+										</div>
+									</label>
+									<label class="price-option">
+										<input
+											type="radio"
+											name="uncharted-v"
+											value="С интернетом"
+											data-price="6000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">С интернетом</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">6 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps4">
+										<input
+											type="radio"
+											name="uncharted-v"
+											value="Универсал PS4"
+											data-price="7000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS4</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">7 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps5">
+										<input
+											type="radio"
+											name="uncharted-v"
+											value="Универсал PS5"
+											data-price="7000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS5</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">7 000 ₸</span>
+										</div>
+									</label>
+								</div>
+								<button
+									class="add-to-cart-btn"
+									onclick="
+										addToCartSmart(this, 'Uncharted Collection', 'unch.avif')
+									"
+								>
+									В КОРЗИНУ
+								</button>
+							</div>
+						</div>
+
+						<div
+							class="game-card"
+							data-category="шутеры сюжет"
+							data-platform="both"
+						>
+							<div class="game-image-container">
+								<img src="mw3.jpeg" class="game-image" alt="Call of Duty MW3" />
+								<div class="image-overlay"></div>
+							</div>
+							<div class="game-info">
+								<h3 class="game-title">CoD Modern Warfare 3</h3>
+								<div class="price-list-selector">
+									<label class="price-option">
+										<input
+											type="radio"
+											name="mw3-v"
+											value="С интернетом"
+											data-price="16000"
+											checked
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">С интернетом</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">16 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps4">
+										<input
+											type="radio"
+											name="mw3-v"
+											value="Универсал PS4"
+											data-price="13000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS4</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">13 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps5">
+										<input
+											type="radio"
+											name="mw3-v"
+											value="Универсал PS5"
+											data-price="18000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS5</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">18 000 ₸</span>
+										</div>
+									</label>
+								</div>
+								<button
+									class="add-to-cart-btn"
+									onclick="addToCartSmart(this, 'CoD MW3', 'mw3.jpeg')"
+								>
+									В КОРЗИНУ
+								</button>
+							</div>
+						</div>
+
+						<div
+							class="game-card"
+							data-category="мир приключения сюжет"
+							data-platform="both"
+						>
+							<div class="game-image-container">
+								<img
+									src="hogwarts.jpeg"
+									class="game-image"
+									alt="Hogwarts Legacy"
+								/>
+								<div class="image-overlay"></div>
+							</div>
+							<div class="game-info">
+								<h3 class="game-title">Hogwarts Legacy</h3>
+								<div class="price-list-selector">
+									<label class="price-option">
+										<input
+											type="radio"
+											name="hogwarts-v"
+											value="Без интернета"
+											data-price="6000"
+											checked
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Без интернета</span>
+											</div>
+											<span class="price-value">6 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option">
+										<input
+											type="radio"
+											name="hogwarts-v"
+											value="С интернетом"
+											data-price="10000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">С интернетом</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">10 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps4">
+										<input
+											type="radio"
+											name="hogwarts-v"
+											value="Универсал PS4"
+											data-price="13000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS4</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">13 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps5">
+										<input
+											type="radio"
+											name="hogwarts-v"
+											value="Универсал PS5"
+											data-price="13000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS5</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">13 000 ₸</span>
+										</div>
+									</label>
+								</div>
+								<button
+									class="add-to-cart-btn"
+									onclick="
+										addToCartSmart(this, 'Hogwarts Legacy', 'hogwarts.jpeg')
+									"
+								>
+									В КОРЗИНУ
+								</button>
+							</div>
+						</div>
+
+						<div
+							class="game-card"
+							data-category="шутеры детские двоих"
+							data-platform="both"
+						>
+							<div class="game-image-container">
+								<img
+									src="gw2.webp"
+									class="game-image"
+									alt="PvZ Garden Warfare 2"
+								/>
+								<div class="image-overlay"></div>
+							</div>
+							<div class="game-info">
+								<h3 class="game-title">PvZ Garden Warfare 2</h3>
+								<div class="price-list-selector">
+									<label class="price-option">
+										<input
+											type="radio"
+											name="pvz2-v"
+											value="С интернетом"
+											data-price="4000"
+											checked
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">С интернетом</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">4 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps4">
+										<input
+											type="radio"
+											name="pvz2-v"
+											value="Универсал PS4"
+											data-price="5000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS4</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">5 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps5">
+										<input
+											type="radio"
+											name="pvz2-v"
+											value="Универсал PS5"
+											data-price="5000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS5</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">5 000 ₸</span>
+										</div>
+									</label>
+								</div>
+								<button
+									class="add-to-cart-btn"
+									onclick="
+										addToCartSmart(this, 'PvZ Garden Warfare 2', 'gw2.webp')
+									"
+								>
+									В КОРЗИНУ
+								</button>
+							</div>
+						</div>
+
+						<div
+							class="game-card"
+							data-category="стратегии детские приключения"
+							data-platform="both"
+						>
+							<div class="game-image-container">
+								<img
+									src="minelegends.avif"
+									class="game-image"
+									alt="Minecraft Legends"
+								/>
+								<div class="image-overlay"></div>
+							</div>
+							<div class="game-info">
+								<h3 class="game-title">Minecraft Legends</h3>
+								<div class="price-list-selector">
+									<label class="price-option">
+										<input
+											type="radio"
+											name="mine_leg-v"
+											value="Без интернета"
+											data-price="7000"
+											checked
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Без интернета</span>
+											</div>
+											<span class="price-value">7 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option">
+										<input
+											type="radio"
+											name="mine_leg-v"
+											value="С интернетом"
+											data-price="9000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">С интернетом</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">9 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps4">
+										<input
+											type="radio"
+											name="mine_leg-v"
+											value="Универсал PS4"
+											data-price="13000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS4</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">13 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps5">
+										<input
+											type="radio"
+											name="mine_leg-v"
+											value="Универсал PS5"
+											data-price="13000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS5</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">13 000 ₸</span>
+										</div>
+									</label>
+								</div>
+								<button
+									class="add-to-cart-btn"
+									onclick="
+										addToCartSmart(
+											this,
+											'Minecraft Legends',
+											'minelegends.avif',
+										)
+									"
+								>
+									В КОРЗИНУ
+								</button>
+							</div>
+						</div>
+
+						<div
+							class="game-card"
+							data-category="новинки приключения детские"
+							data-platform="ps5"
+						>
+							<div class="game-image-container">
+								<img src="astrobot.avif" class="game-image" alt="ASTRO BOT" />
+								<div class="image-overlay"></div>
+							</div>
+							<div class="game-info">
+								<h3 class="game-title">ASTRO BOT</h3>
+								<div class="price-list-selector">
+									<label class="price-option">
+										<input
+											type="radio"
+											name="astro-v"
+											value="Без интернета"
+											data-price="8000"
+											checked
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Без интернета</span>
+											</div>
+											<span class="price-value">8 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option">
+										<input
+											type="radio"
+											name="astro-v"
+											value="С интернетом"
+											data-price="15000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">С интернетом</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">15 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps5">
+										<input
+											type="radio"
+											name="astro-v"
+											value="Универсал"
+											data-price="18000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS5</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">18 000 ₸</span>
+										</div>
+									</label>
+								</div>
+								<button
+									class="add-to-cart-btn"
+									onclick="addToCartSmart(this, 'ASTRO BOT', 'astrobot.avif')"
+								>
+									В КОРЗИНУ
+								</button>
+							</div>
+						</div>
+
+						<div
+							class="game-card"
+							data-category="мир приключения сюжет"
+							data-platform="both"
+						>
+							<div class="game-image-container">
+								<img
+									src="watchdogs.jpeg"
+									class="game-image"
+									alt="Watch Dogs Legion"
+								/>
+								<div class="image-overlay"></div>
+							</div>
+							<div class="game-info">
+								<h3 class="game-title">Watch Dogs Legion</h3>
+								<div class="price-list-selector">
+									<label class="price-option">
+										<input
+											type="radio"
+											name="wdl-v"
+											value="Без интернета"
+											data-price="4000"
+											checked
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Без интернета</span>
+											</div>
+											<span class="price-value">4 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option">
+										<input
+											type="radio"
+											name="wdl-v"
+											value="С интернетом"
+											data-price="6000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">С интернетом</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">6 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps4">
+										<input
+											type="radio"
+											name="wdl-v"
+											value="Универсал PS4"
+											data-price="7000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS4</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">7 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps5">
+										<input
+											type="radio"
+											name="wdl-v"
+											value="Универсал PS5"
+											data-price="7000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS5</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">7 000 ₸</span>
+										</div>
+									</label>
+								</div>
+								<button
+									class="add-to-cart-btn"
+									onclick="
+										addToCartSmart(this, 'Watch Dogs Legion', 'watchdogs.jpeg')
+									"
+								>
+									В КОРЗИНУ
+								</button>
+							</div>
+						</div>
+
+						<div
+							class="game-card"
+							data-category="хоррор сюжет приключения"
+							data-platform="both"
+						>
+							<div class="game-image-container">
+								<img src="res4.webp" class="game-image" alt="Resident Evil 4" />
+								<div class="image-overlay"></div>
+							</div>
+							<div class="game-info">
+								<h3 class="game-title">Resident Evil 4</h3>
+								<div class="price-list-selector">
+									<label class="price-option">
+										<input
+											type="radio"
+											name="re4-v"
+											value="Без интернета"
+											data-price="6000"
+											checked
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Без интернета</span>
+											</div>
+											<span class="price-value">6 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option">
+										<input
+											type="radio"
+											name="re4-v"
+											value="С интернетом"
+											data-price="11000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">С интернетом</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">11 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps4">
+										<input
+											type="radio"
+											name="re4-v"
+											value="Универсал PS4"
+											data-price="14000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS4</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">14 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps5">
+										<input
+											type="radio"
+											name="re4-v"
+											value="Универсал PS5"
+											data-price="14000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS5</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">14 000 ₸</span>
+										</div>
+									</label>
+								</div>
+								<button
+									class="add-to-cart-btn"
+									onclick="addToCartSmart(this, 'Resident Evil 4', 'res4.webp')"
+								>
+									В КОРЗИНУ
+								</button>
+							</div>
+						</div>
+
+						<div
+							class="game-card"
+							data-category="мир приключения сюжет"
+							data-platform="ps5"
+						>
+							<div class="game-image-container">
+								<img src="spider2.jpeg" class="game-image" alt="Spider-Man 2" />
+								<div class="image-overlay"></div>
+							</div>
+							<div class="game-info">
+								<h3 class="game-title">Spider-Man 2</h3>
+								<div class="price-list-selector">
+									<label class="price-option">
+										<input
+											type="radio"
+											name="sp2-v"
+											value="Без интернета"
+											data-price="7000"
+											checked
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Без интернета</span>
+											</div>
+											<span class="price-value">7 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option">
+										<input
+											type="radio"
+											name="sp2-v"
+											value="С интернетом"
+											data-price="10000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">С интернетом</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">10 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps5">
+										<input
+											type="radio"
+											name="sp2-v"
+											value="Универсал"
+											data-price="15000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS5</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">15 000 ₸</span>
+										</div>
+									</label>
+								</div>
+								<button
+									class="add-to-cart-btn"
+									onclick="addToCartSmart(this, 'Spider-Man 2', 'spider2.jpeg')"
+								>
+									В КОРЗИНУ
+								</button>
+							</div>
+						</div>
+
+						<div
+							class="game-card"
+							data-category="хоррор сюжет приключения"
+							data-platform="both"
+						>
+							<div class="game-image-container">
+								<img
+									src="revillage.jpeg"
+									class="game-image"
+									alt="RE Village Gold"
+								/>
+								<div class="image-overlay"></div>
+							</div>
+							<div class="game-info">
+								<h3 class="game-title">RE Village Gold</h3>
+								<div class="price-list-selector">
+									<label class="price-option">
+										<input
+											type="radio"
+											name="rev-v"
+											value="Без интернета"
+											data-price="4000"
+											checked
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Без интернета</span>
+											</div>
+											<span class="price-value">4 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option">
+										<input
+											type="radio"
+											name="rev-v"
+											value="С интернетом"
+											data-price="8000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">С интернетом</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">8 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps4">
+										<input
+											type="radio"
+											name="rev-v"
+											value="Универсал PS4"
+											data-price="10000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS4</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">10 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps5">
+										<input
+											type="radio"
+											name="rev-v"
+											value="Универсал PS5"
+											data-price="10000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS5</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">10 000 ₸</span>
+										</div>
+									</label>
+								</div>
+								<button
+									class="add-to-cart-btn"
+									onclick="
+										addToCartSmart(this, 'RE Village Gold', 'revillage.jpeg')
+									"
+								>
+									В КОРЗИНУ
+								</button>
+							</div>
+						</div>
+
+						<div
+							class="game-card"
+							data-category="файтинги новинки"
+							data-platform="ps5"
+						>
+							<div class="game-image-container">
+								<img src="mk1.avif" class="game-image" alt="Mortal Kombat 1" />
+								<div class="image-overlay"></div>
+							</div>
+							<div class="game-info">
+								<h3 class="game-title">Mortal Kombat 1</h3>
+								<div class="price-list-selector">
+									<label class="price-option">
+										<input
+											type="radio"
+											name="mk1-v"
+											value="Без интернета"
+											data-price="5000"
+											checked
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Без интернета</span>
+											</div>
+											<span class="price-value">5 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option">
+										<input
+											type="radio"
+											name="mk1-v"
+											value="С интернетом"
+											data-price="7000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">С интернетом</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">7 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps5">
+										<input
+											type="radio"
+											name="mk1-v"
+											value="Универсал"
+											data-price="9000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS5</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">9 000 ₸</span>
+										</div>
+									</label>
+								</div>
+								<button
+									class="add-to-cart-btn"
+									onclick="addToCartSmart(this, 'Mortal Kombat 1', 'mk1.avif')"
+								>
+									В КОРЗИНУ
+								</button>
+							</div>
+						</div>
+
+						<div
+							class="game-card"
+							data-category="сюжет приключения мир"
+							data-platform="both"
+						>
+							<div class="game-image-container">
+								<img
+									src="mafiatriology.avif"
+									class="game-image"
+									alt="Mafia Trilogy"
+								/>
+								<div class="image-overlay"></div>
+							</div>
+							<div class="game-info">
+								<h3 class="game-title">Mafia Trilogy</h3>
+								<div class="price-list-selector">
+									<label class="price-option">
+										<input
+											type="radio"
+											name="mafia-v"
+											value="Без интернета"
+											data-price="4000"
+											checked
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Без интернета</span>
+											</div>
+											<span class="price-value">4 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option">
+										<input
+											type="radio"
+											name="mafia-v"
+											value="С интернетом"
+											data-price="6000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">С интернетом</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">6 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps4">
+										<input
+											type="radio"
+											name="mafia-v"
+											value="Универсал PS4"
+											data-price="10000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS4</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">10 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps5">
+										<input
+											type="radio"
+											name="mafia-v"
+											value="Универсал PS5"
+											data-price="10000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS5</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">10 000 ₸</span>
+										</div>
+									</label>
+								</div>
+								<button
+									class="add-to-cart-btn"
+									onclick="
+										addToCartSmart(this, 'Mafia Trilogy', 'mafiatriology.avif')
+									"
+								>
+									В КОРЗИНУ
+								</button>
+							</div>
+						</div>
+
+						<div
+							class="game-card"
+							data-category="шутеры сюжет"
+							data-platform="both"
+						>
+							<div class="game-image-container">
+								<img
+									src="sniper4.jpeg"
+									class="game-image"
+									alt="Sniper Elite 4"
+								/>
+								<div class="image-overlay"></div>
+							</div>
+							<div class="game-info">
+								<h3 class="game-title">Sniper Elite 4</h3>
+								<div class="price-list-selector">
+									<label class="price-option">
+										<input
+											type="radio"
+											name="se4-v"
+											value="Без интернета"
+											data-price="4000"
+											checked
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Без интернета</span>
+											</div>
+											<span class="price-value">4 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option">
+										<input
+											type="radio"
+											name="se4-v"
+											value="С интернетом"
+											data-price="5500"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">С интернетом</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">5 500 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps4">
+										<input
+											type="radio"
+											name="se4-v"
+											value="Универсал PS4"
+											data-price="7000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS4</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">7 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps5">
+										<input
+											type="radio"
+											name="se4-v"
+											value="Универсал PS5"
+											data-price="7000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS5</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">7 000 ₸</span>
+										</div>
+									</label>
+								</div>
+								<button
+									class="add-to-cart-btn"
+									onclick="
+										addToCartSmart(this, 'Sniper Elite 4', 'sniper4.jpeg')
+									"
+								>
+									В КОРЗИНУ
+								</button>
+							</div>
+						</div>
+
+						<div
+							class="game-card"
+							data-category="мир шутеры сюжет"
+							data-platform="both"
+						>
+							<div class="game-image-container">
+								<img src="farcry6.jpeg" class="game-image" alt="Far Cry 6" />
+								<div class="image-overlay"></div>
+							</div>
+							<div class="game-info">
+								<h3 class="game-title">Far Cry 6</h3>
+								<div class="price-list-selector">
+									<label class="price-option">
+										<input
+											type="radio"
+											name="fc6-v"
+											value="Без интернета"
+											data-price="4000"
+											checked
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Без интернета</span>
+											</div>
+											<span class="price-value">4 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option">
+										<input
+											type="radio"
+											name="fc6-v"
+											value="С интернетом"
+											data-price="5000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">С интернетом</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">5 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps4">
+										<input
+											type="radio"
+											name="fc6-v"
+											value="Универсал PS4"
+											data-price="7000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS4</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">7 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps5">
+										<input
+											type="radio"
+											name="fc6-v"
+											value="Универсал PS5"
+											data-price="7000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS5</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">7 000 ₸</span>
+										</div>
+									</label>
+								</div>
+								<button
+									class="add-to-cart-btn"
+									onclick="addToCartSmart(this, 'Far Cry 6', 'farcry6.jpeg')"
+								>
+									В КОРЗИНУ
+								</button>
+							</div>
+						</div>
+
+						<div
+							class="game-card"
+							data-category="гонки мир симуляторы"
+							data-platform="both"
+						>
+							<div class="game-image-container">
+								<img src="payback.jpeg" class="game-image" alt="NFS Payback" />
+								<div class="image-overlay"></div>
+							</div>
+
+							<div class="game-info">
+								<h3 class="game-title">NFS Payback</h3>
+								<div class="price-list-selector">
+									<label class="price-option">
+										<input
+											type="radio"
+											name="nfsp-v"
+											value="Без интернета"
+											data-price="2500"
+											checked
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Без интернета</span>
+											</div>
+											<span class="price-value">2 500 ₸</span>
+										</div>
+									</label>
+									<label class="price-option">
+										<input
+											type="radio"
+											name="nfsp-v"
+											value="С интернетом"
+											data-price="3500"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">С интернетом</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">3 500 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps4">
+										<input
+											type="radio"
+											name="nfsp-v"
+											value="Универсал PS4"
+											data-price="5000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS4</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">5 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps5">
+										<input
+											type="radio"
+											name="nfsp-v"
+											value="Универсал PS5"
+											data-price="5000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS5</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">5 000 ₸</span>
+										</div>
+									</label>
+								</div>
+								<button
+									class="add-to-cart-btn"
+									onclick="addToCartSmart(this, 'NFS Payback', 'payback.jpeg')"
+								>
+									В КОРЗИНУ
+								</button>
+							</div>
+						</div>
+
+						<div
+							class="game-card"
+							data-category="двоих сюжет"
+							data-platform="both"
+						>
+							<div class="game-image-container">
+								<img src="awayout.avif" class="game-image" alt="A Way Out" />
+								<div class="image-overlay"></div>
+							</div>
+							<div class="game-info">
+								<h3 class="game-title">A Way Out</h3>
+								<div class="price-list-selector">
+									<label class="price-option">
+										<input
+											type="radio"
+											name="awayout-version"
+											value="Без интернета"
+											data-price="3500"
+											checked
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Без интернета</span>
+											</div>
+											<span class="price-value">3 500 ₸</span>
+										</div>
+									</label>
+									<label class="price-option">
+										<input
+											type="radio"
+											name="awayout-version"
+											value="С интернетом"
+											data-price="5000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">С интернетом</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">5 000 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps4">
+										<input
+											type="radio"
+											name="awayout-version"
+											value="Универсал"
+											data-price="6500"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">6 500 ₸</span>
+										</div>
+									</label>
+									<label class="price-option universal-ps5">
+										<input
+											type="radio"
+											name="fc26-version"
+											value="Универсал"
+											data-price="13000"
+										/>
+										<div class="option-content">
+											<div class="option-text-group">
+												<span class="option-name">Универсал PS5</span>
+												<span class="warranty-text">Гарантия и поддержка</span>
+											</div>
+											<span class="price-value">13 000 ₸</span>
+										</div>
+									</label>
+								</div>
+								<button
+									class="add-to-cart-btn"
+									onclick="addToCartSmart(this, 'A Way Out', 'awayout.avif')"
+								>
+									В КОРЗИНУ
+								</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section id="trade-in">
+				<div class="trade-in-wrapper">
+					<div class="trade-in-content reveal">
+						<h2
+							class="section-title"
+							style="text-align: left; margin-bottom: 20px"
+						>
+							TRADE <span class="glow-text">IN</span>
+						</h2>
+						<p>
+							<strong>Прошёл игру или она просто не зашла?</strong> Сдай её
+							обратно нам и получи выгодную скидку на новую покупку!
+						</p>
+						<p style="color: var(--gray-text)">
+							Обновляй свою коллекцию без переплат — играй в новинки уже
+							сегодня.
+						</p>
+					</div>
+					<div class="trade-in-card reveal">
+						<form id="tradeForm">
+							<div class="input-group">
+								<label>ИГРА, КОТОРУЮ ХОЧЕШЬ СДАТЬ</label>
+								<input
+									type="text"
+									id="game_offered"
+									placeholder="Название игры"
+								/>
+							</div>
+							<div class="input-group">
+								<label>ИГРА, КОТОРУЮ ХОЧЕШЬ КУПИТЬ</label>
+								<input
+									type="text"
+									id="game_wanted"
+									placeholder="Название игры"
+								/>
+							</div>
+							<div class="input-group">
+								<label>ВЕРСИЯ ПРИСТАВКИ</label>
+								<select id="console_type">
+									<option value="PS4">PS4</option>
+									<option value="PS5">PS5</option>
+								</select>
+							</div>
+							<button
+								type="button"
+								class="whatsapp-btn"
+								onclick="sendToWhatsApp()"
+							>
+								ОТПРАВИТЬ В WHATSAPP
+							</button>
+						</form>
+					</div>
+				</div>
+			</section>
+
+			<section id="reviews">
+				<h2 class="section-title">
+					ОТЗЫВЫ <span class="glow-text">КЛИЕНТОВ</span>
+				</h2>
+
+				<div class="reviews-grid" id="reviewsGrid">
+					<div class="review-card reveal">
+						<div style="display: flex; gap: 10px; align-items: center">
+							<div
+								style="
+									width: 35px;
+									height: 35px;
+									background: #2d5bff;
+									border-radius: 50%;
+									display: flex;
+									justify-content: center;
+									align-items: center;
+									font-weight: bold;
+									color: white;
+								"
+							>
+								M
+							</div>
+							<b>@mirkaa.7</b>
+						</div>
+						<div class="stars">★★★★★</div>
+						<p style="font-size: 13px">
+							"Ваш магазин лучший, адекватные цены, хорошая подача!"
+						</p>
+					</div>
+
+					<div class="review-card reveal">
+						<div style="display: flex; gap: 10px; align-items: center">
+							<div
+								style="
+									width: 35px;
+									height: 35px;
+									background: #ff4757;
+									border-radius: 50%;
+									display: flex;
+									justify-content: center;
+									align-items: center;
+									font-weight: bold;
+									color: white;
+								"
+							>
+								A
+							</div>
+							<b>@arman_k</b>
+						</div>
+						<div class="stars">★★★★★</div>
+						<p style="font-size: 13px">
+							"Взял UFC 5 и подписку. Все объяснили, помогли зайти в аккаунт.
+							Рахмет!"
+						</p>
+					</div>
+
+					<div class="review-card reveal">
+						<div style="display: flex; gap: 10px; align-items: center">
+							<div
+								style="
+									width: 35px;
+									height: 35px;
+									background: #2ed573;
+									border-radius: 50%;
+									display: flex;
+									justify-content: center;
+									align-items: center;
+									font-weight: bold;
+									color: white;
+								"
+							>
+								S
+							</div>
+							<b>@saniya_play</b>
+						</div>
+						<div class="stars">★★★★★</div>
+						<p style="font-size: 13px">
+							"Самые низкие цены в КЗ, теперь игры покупаю только тут."
+						</p>
+					</div>
+
+					<div class="review-card reveal">
+						<div style="display: flex; gap: 10px; align-items: center">
+							<div
+								style="
+									width: 35px;
+									height: 35px;
+									background: #ffa502;
+									border-radius: 50%;
+									display: flex;
+									justify-content: center;
+									align-items: center;
+									font-weight: bold;
+									color: white;
+								"
+							>
+								D
+							</div>
+							<b>@daniyar_01</b>
+						</div>
+						<div class="stars">★★★★★</div>
+						<p style="font-size: 13px">
+							"Minecraft ребенку купил, довольны оба. Сервис на высоте!"
+						</p>
+					</div>
+
+					<div class="review-card reveal">
+						<div style="display: flex; gap: 10px; align-items: center">
+							<div
+								style="
+									width: 35px;
+									height: 35px;
+									background: #5352ed;
+									border-radius: 50%;
+									display: flex;
+									justify-content: center;
+									align-items: center;
+									font-weight: bold;
+									color: white;
+								"
+							>
+								K
+							</div>
+							<b>@kanat_ps</b>
+						</div>
+						<div class="stars">★★★★★</div>
+						<p style="font-size: 13px">
+							"Честный магазин. Сначала сомневался, но все прошло идеально. Буду
+							советовать друзьям."
+						</p>
+					</div>
+
+					<div class="review-card reveal">
+						<div style="display: flex; gap: 10px; align-items: center">
+							<div
+								style="
+									width: 35px;
+									height: 35px;
+									background: #5352ed;
+									border-radius: 50%;
+									display: flex;
+									justify-content: center;
+									align-items: center;
+									font-weight: bold;
+									color: white;
+								"
+							>
+								B
+							</div>
+							<b>@bekbol_77</b>
+						</div>
+						<div class="stars">★★★★★</div>
+						<p style="font-size: 13px">
+							"Өте жақсы магазин! Бәрі тез әрі сенімді."
+						</p>
+					</div>
+				</div>
+
+				<div style="text-align: center; margin-top: 30px">
+					<a
+						href="https://www.instagram.com/p/DFizb1zsdfz/?igsh=OGdvbWxrNDlzbTFh"
+						target="_blank"
+						style="text-decoration: none"
+					>
+						<button id="loadMoreBtn" class="filter-btn">
+							ПОСМОТРЕТЬ ЕЩЕ (50+)
+						</button>
+					</a>
+				</div>
+			</section>
+		</main>
+
+		<footer id="about" class="footer_ultimate">
+			<div class="parallax-bg"></div>
+			<div class="ultimate-glow-core"></div>
+			<div class="ultimate-sparkles"></div>
+			<div class="footer-wrapper_ultimate">
+				<div class="footer-main_ultimate">
+					<div class="footer-map_ultimate">
+						<iframe
+							src="http://googleusercontent.com/maps.google.com/maps/embed?pb=!1m18!1m12!1m3!1d186253.94582688846!2d76.84157121708891!3d43.21743603407983!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38836e7d16c57da1%3A0x83e29f1704618e87!2z0JDQu9C80LDRgtGL!5e0!3m2!1sru!2skz!4v1700000000000!5m2!1sru!2skz"
+							width="100%"
+							height="380"
+							style="border: 0"
+							allowfullscreen=""
+							loading="lazy"
+						></iframe>
+						<div class="map-premium-overlay"></div>
+					</div>
+
+					<div class="footer-contacts_ultimate">
+						<h2 class="footer-logo_ultimate">
+							@PlayDock_<span class="logo-neon">kz</span>
+						</h2>
+						<p class="footer-tagline_ultimate">
+							Твой <span class="text-highlight">элитный проводник</span> в мир
+							PlayStation
+						</p>
+
+						<div class="ultimate-contact-grid">
+							<div class="u-contact-card location-card">
+								<i class="fas fa-map-marked-alt"></i>
+								<div>
+									<h4>Наш Магазин</h4>
+									<p>Алматы, ул. Абая, 10 (ТД "Ваш Адрес", 1 этаж)</p>
+								</div>
+							</div>
+
+							<a href="tel:+77076272800" class="u-contact-card phone-card">
+								<i class="fas fa-phone-volume"></i>
+								<div>
+									<h4>Связь с нами</h4>
+									<p>+7 (707) 627-28-00 (Ежедневно)</p>
+								</div>
+							</a>
+
+							<div class="u-contact-card time-card">
+								<i class="fas fa-clock"></i>
+								<div>
+									<h4>Режим Работы</h4>
+									<p>10:00 – 22:00 (Без выходных)</p>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="laser-track-container">
+					<div class="laser-track"></div>
+					<div class="laser-pulse"></div>
+				</div>
+
+				<div class="footer-details_ultimate">
+					<div class="sparkle-glass-box social-box_ultimate">
+						<h4>МЫ В СЕТИ</h4>
+						<div class="social-icons_ultimate">
+							<a
+								href="https://instagram.com/PlayDock_kz"
+								target="_blank"
+								class="u-icon ig-u"
+								><i class="fab fa-instagram"></i
+							></a>
+							<a
+								href="https://wa.me/77076272800"
+								target="_blank"
+								class="u-icon wa-u"
+								><i class="fab fa-whatsapp"></i
+							></a>
+							<a href="#" class="u-icon dg-u"><i class="fas fa-route"></i></a>
+						</div>
+					</div>
+
+					<div class="sparkle-glass-box payment-box_ultimate">
+						<h4>СПОСОБЫ ОПЛАТЫ</h4>
+						<div class="payment-row_ultimate">
+							<img src="https://kaspi.kz/img/kaspi_red.png" alt="Kaspi Red" />
+							<img
+								src="https://halykbank.kz/storage/app/media/logo/halyk-logo.png"
+								alt="Halyk"
+							/>
+							<img src="https://ffin.kz/favicon.ico" alt="Freedom" />
+						</div>
+						<div class="premium-payment-status">
+							<span class="status-indicator"></span>
+							<p>
+								Kaspi QR / Red /
+								<span class="highlight-pay">Рассрочка 0-0-12</span>
+							</p>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<p class="copyright_ultimate">
+				© 2026 PlayDock_kz. Все права защищены.
+				<span class="crafted-by">Designed with ❤️ for PlayStation Gamers.</span>
+			</p>
+		</footer>
+		<div id="cart-drawer" class="cart-drawer">
+			<div class="cart-header">
+				<h2>КОРЗИНА</h2>
+				<button class="close-cart" onclick="toggleCart()">×</button>
+			</div>
+
+			<div id="cart-items" class="cart-items-container">
+				<p class="empty-msg">Ваша корзина пуста</p>
+			</div>
+
+			<div class="cart-footer">
+				<div class="cart-total">
+					<span>Итого:</span>
+					<span id="total-amount">0 ₸</span>
+				</div>
+
+				<div class="kaspi-payment-selector">
+					<label class="kaspi-option">
+						<input type="checkbox" id="kaspi-red-checkbox" />
+						<div class="kaspi-option-content">
+							<span class="custom-checkbox"></span>
+							<span class="kaspi-text"
+								>Способ оплаты:
+								<span class="kaspi-bold">Kaspi Red / Рассрочка</span></span
+							>
+						</div>
+					</label>
+				</div>
+
+				<button class="checkout-btn" onclick="checkoutWhatsApp()">
+					ОФОРМИТЬ ЗАКАЗ <i class="fab fa-whatsapp"></i>
+				</button>
+			</div>
+		</div>
+
+		<div id="cart-overlay" class="cart-overlay" onclick="toggleCart()"></div>
+		<script src="script.js"></script>
+	</body>
+</html>
